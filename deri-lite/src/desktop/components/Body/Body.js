@@ -8,6 +8,7 @@ import IndexRoute from '../../../components/IndexRoute/IndexRoute';
 
 
 const Lite = LoadableComponent(()=>import('../../pages/trade/Lite/Lite')) 
+const SimpleTradePage = LoadableComponent(()=>import('../../../components/SimpleTrade/SimpleTradePage'))
 
 
 @withRouter
@@ -20,6 +21,7 @@ class Body extends React.Component {
       <div className='body'>
         <Switch >
           <Route exact path='/' component={() => <Lite actions={this.props.actions} lang={dict['lite']}/>}/>
+          <Route exact path='/simple' component={() => <SimpleTradePage lang={dict['lite']}/>}/>
         </Switch>
       </div>
     )

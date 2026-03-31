@@ -1,0 +1,332 @@
+/**
+ * SimpleTrade CSS - Extremely Simplified Trading Interface
+ * 
+ * Design principles:
+ * - Large, clear buttons for Buy/Long and Sell/Short
+ * - Minimal visual clutter
+ * - Easy to understand for beginners
+ */
+
+.simple-trade {
+  padding: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #1a1d24;
+  border-radius: 12px;
+  color: #c9d1d9;
+}
+
+.simple-trade__header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.simple-trade__title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+}
+
+.simple-trade__price {
+  font-size: 14px;
+  color: #8b949e;
+}
+
+/* Direction Toggle */
+.simple-trade__direction {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.simple-trade__dir-btn {
+  flex: 1;
+  padding: 16px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #21262d;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+}
+
+.simple-trade__dir-btn:hover {
+  opacity: 0.8;
+}
+
+.simple-trade__dir-btn--active {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.simple-trade__dir-btn--long.simple-trade__dir-btn--active {
+  border-color: #2ea043;
+  background: rgba(46, 160, 67, 0.15);
+}
+
+.simple-trade__dir-btn--short.simple-trade__dir-btn--active {
+  border-color: #f85149;
+  background: rgba(248, 81, 73, 0.15);
+}
+
+.simple-trade__dir-label {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.simple-trade__dir-desc {
+  display: block;
+  font-size: 11px;
+  color: #8b949e;
+}
+
+/* Amount Input */
+.simple-trade__amount {
+  margin-bottom: 20px;
+}
+
+.simple-trade__label {
+  display: block;
+  font-size: 14px;
+  color: #8b949e;
+  margin-bottom: 8px;
+}
+
+.simple-trade__input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.simple-trade__input:focus {
+  border-color: #58a6ff;
+}
+
+.simple-trade__quick-amounts {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.simple-trade__quick-btn {
+  flex: 1;
+  padding: 8px;
+  font-size: 13px;
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #c9d1d9;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.simple-trade__quick-btn:hover {
+  background: #30363d;
+  border-color: #58a6ff;
+}
+
+/* Trade Info */
+.simple-trade__info {
+  background: #161b22;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.simple-trade__info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+  color: #8b949e;
+}
+
+.simple-trade__info-row span:last-child {
+  color: #c9d1d9;
+  font-weight: 500;
+}
+
+/* Trade Buttons */
+.simple-trade__buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.simple-trade__connect-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #238636;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.simple-trade__connect-btn:hover {
+  background: #2ea043;
+}
+
+.simple-trade__trade-btn {
+  flex: 1;
+  padding: 20px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.simple-trade__trade-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.simple-trade__trade-btn--long {
+  background: #238636;
+  color: #ffffff;
+}
+
+.simple-trade__trade-btn--long:hover:not(:disabled) {
+  background: #2ea043;
+  box-shadow: 0 0 20px rgba(46, 160, 67, 0.4);
+}
+
+.simple-trade__trade-btn--short {
+  background: #da3633;
+  color: #ffffff;
+}
+
+.simple-trade__trade-btn--short:hover:not(:disabled) {
+  background: #f85149;
+  box-shadow: 0 0 20px rgba(218, 54, 51, 0.4);
+}
+
+.simple-trade__trade-label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.simple-trade__trade-amount {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.simple-trade__spinner {
+  font-size: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Position Summary */
+.simple-trade__position {
+  background: #161b22;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.simple-trade__position h3 {
+  font-size: 14px;
+  color: #8b949e;
+  margin: 0 0 12px 0;
+}
+
+.simple-trade__position-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid #21262d;
+}
+
+.simple-trade__position-row:last-child {
+  border-bottom: none;
+}
+
+.simple-trade__position-row span:first-child {
+  color: #8b949e;
+}
+
+.simple-trade__position-row span:last-child {
+  font-weight: bold;
+}
+
+.simple-trade__position-row .long {
+  color: #3fb950;
+}
+
+.simple-trade__position-row .short {
+  color: #f85149;
+}
+
+/* Success Message */
+.simple-trade__success {
+  background: rgba(46, 160, 67, 0.2);
+  border: 1px solid #2ea043;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  color: #3fb950;
+  margin-bottom: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Help Box */
+.simple-trade__help {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.simple-trade__help p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c9d1d9;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .simple-trade {
+    padding: 16px;
+  }
+  
+  .simple-trade__input {
+    font-size: 20px;
+    padding: 12px;
+  }
+  
+  .simple-trade__trade-btn {
+    padding: 16px 12px;
+  }
+}
